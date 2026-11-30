@@ -12,8 +12,10 @@ LOCAL_DB_FILE = "local_data.json"
 
 class SupabaseService:
     def __init__(self):
-        url = os.getenv("SUPABASE_URL", "")
-        key = os.getenv("SUPABASE_KEY", "")
+        url = os.getenv("SUPABASE_URL", "").strip()
+        key = os.getenv("SUPABASE_KEY", "").strip()
+        self._mock_tasks = []
+        self._mock_users = []
 
         if url.startswith("http") and key:
             self.client: Client = create_client(url, key)
@@ -24,7 +26,6 @@ class SupabaseService:
             self._load_local_data()
 
     def _load_local_data(self):
-        """Încarcă datele salvate pe disc sau creează datele inițiale dacă nu există fișierul."""
         if os.path.exists(LOCAL_DB_FILE):
             try:
                 with open(LOCAL_DB_FILE, "r", encoding="utf-8") as f:
@@ -35,13 +36,8 @@ class SupabaseService:
             except Exception:
                 pass
 
-        # Date inițiale la prima pornire
         self._mock_tasks = [
             Task(id=1, title="Set up Git repositories for each project", description="Create GitHub repo for Desktop app", assignee="Evghenia Roman", priority="P1", status="In Progress", due_date="2026-11-23"),
-            Task(id=2, title="Make topological architecture diagram", description="Prepare system architecture & UML class diagrams", assignee="Evghenia Roman", priority="P1", status="Ready", due_date="2026-11-24"),
-            Task(id=3, title="Set up database (Supabase PostgreSQL)", description="Shared database schema for Web, Mobile, Desktop", assignee="Alexandra Gradinaru", priority="P1", status="In Review", due_date="2026-11-23"),
-            Task(id=4, title="Build Mobile UI task list screen", description="Connect mobile app to Supabase API", assignee="Ivo Dubšík", priority="P2", status="Backlog", due_date="2026-11-26"),
-            Task(id=5, title="Initialize PyQt6 MVC project structure", description="Setup models, views, controllers, services", assignee="Evghenia Roman", priority="P1", status="Done", due_date="2026-11-22"),
         ]
         self._mock_users = [
             {"id": 1, "name": "Ivo Dubšík", "role": "Mobile Developer", "platform": "Mobile Application"},
@@ -51,7 +47,6 @@ class SupabaseService:
         self._save_local_data()
 
     def _save_local_data(self):
-        """Salvează toate task-urile și membrii în fișierul local_data.json."""
         if self.is_connected:
             return
         tasks_data = []
@@ -71,7 +66,9 @@ class SupabaseService:
 
     def add_task(self, task: Task) -> Task:
         if self.is_connected:
-            response = self.client.table("tasks").insert(task.to_dict()).execute()
+            data = task.to_dict()
+            data.pop("id", None)
+            response = self.client.table("tasks").insert(data).execute()
             return Task.from_dict(response.data[0])
 
         new_id = max([t.id for t in self._mock_tasks], default=0) + 1
@@ -82,7 +79,9 @@ class SupabaseService:
 
     def update_task(self, task: Task):
         if self.is_connected:
-            self.client.table("tasks").update(task.to_dict()).eq("id", task.id).execute()
+            data = task.to_dict()
+            data.pop("id", None)
+            self.client.table("tasks").update(data).eq("id", task.id).execute()
         else:
             for idx, t in enumerate(self._mock_tasks):
                 if t.id == task.id:
@@ -103,26 +102,35 @@ class SupabaseService:
         updated_count = 0
 
         for task in tasks:
-            if task.status != "Done":
+            if task.status not in ("Done", "Completed"):
                 task.priority = priority_map.get(task.priority, "P1")
                 try:
                     dt = datetime.strptime(task.due_date, "%Y-%m-%d")
                     task.due_date = (dt + timedelta(days=1)).strftime("%Y-%m-%d")
-                except ValueError:
+                except (ValueError, TypeError):
                     pass
                 self.update_task(task)
                 updated_count += 1
         return updated_count
 
     def get_team_members(self) -> list[dict]:
+        if self.is_connected:
+            response = self.client.table("team_members").select("*").order("id").execute()
+            return response.data
         return self._mock_users
 
     def add_team_member(self, name: str, role: str, platform: str):
+        if self.is_connected:
+            self.client.table("team_members").insert({"name": name, "role": role, "platform": platform}).execute()
+            return
         new_id = max([u["id"] for u in self._mock_users], default=0) + 1
         self._mock_users.append({"id": new_id, "name": name, "role": role, "platform": platform})
         self._save_local_data()
 
     def update_team_member(self, user_id: int, name: str, role: str, platform: str):
+        if self.is_connected:
+            self.client.table("team_members").update({"name": name, "role": role, "platform": platform}).eq("id", user_id).execute()
+            return
         for u in self._mock_users:
             if u["id"] == user_id:
                 u["name"] = name
@@ -132,5 +140,8 @@ class SupabaseService:
         self._save_local_data()
 
     def delete_team_member(self, user_id: int):
+        if self.is_connected:
+            self.client.table("team_members").delete().eq("id", user_id).execute()
+            return
         self._mock_users = [u for u in self._mock_users if u["id"] != user_id]
         self._save_local_data()

@@ -15,95 +15,104 @@ QMainWindow {
 QWidget {
     font-family: 'Segoe UI', -apple-system, Arial, sans-serif;
     font-size: 13px;
-    color: #1f2328;
+    color: #1c2420;
 }
-/* Top Header Bar (GitHub Projects Style) */
+/* Top Header Bar (TaskFlow Green Theme) */
 #TopHeader {
-    background-color: #f6f8fa;
-    border-bottom: 1px solid #d0d7de;
+    background-color: #e6ede8;
+    border-bottom: 1px solid #d5e0d9;
+}
+#LogoIcon {
+    background-color: #235c42;
+    color: #ffffff;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 800;
 }
 #ProjectTitle {
-    font-size: 22px;
-    font-weight: 700;
-    color: #1f2328;
+    font-size: 20px;
+    font-weight: 800;
+    color: #16211c;
 }
 QPushButton#TabBtn {
     background-color: transparent;
     border: none;
-    border-bottom: 2px solid transparent;
+    border-bottom: 3px solid transparent;
     padding: 10px 16px;
-    font-size: 14px;
-    font-weight: 500;
-    color: #656d76;
+    font-size: 13px;
+    font-weight: 600;
+    color: #52615a;
     border-radius: 0px;
 }
 QPushButton#TabBtn:hover {
-    color: #1f2328;
-    background-color: #eaeef2;
+    color: #16211c;
+    background-color: #dbe5de;
 }
 QPushButton#TabBtn[active="true"] {
-    color: #1f2328;
-    font-weight: 600;
-    border-bottom: 3px solid #fd8c73;
+    color: #235c42;
+    font-weight: 700;
+    border-bottom: 3px solid #235c42;
     background-color: #ffffff;
+    border-top-left-radius: 8px;
+    border-top-right-radius: 8px;
 }
 /* Search Bar */
 #FilterBar {
     background-color: #ffffff;
-    border-bottom: 1px solid #d0d7de;
+    border-bottom: 1px solid #d5e0d9;
 }
 QLineEdit#SearchBox {
-    background-color: #f6f8fa;
-    border: 1px solid #d0d7de;
-    border-radius: 6px;
-    padding: 7px 12px;
+    background-color: #f7faf8;
+    border: 1px solid #d0d7d3;
+    border-radius: 8px;
+    padding: 8px 12px;
     font-size: 13px;
-    color: #1f2328;
+    color: #1c2420;
 }
 QLineEdit#SearchBox:focus {
     background-color: #ffffff;
-    border: 1.5px solid #0969da;
+    border: 1.5px solid #235c42;
 }
 /* Kanban Column */
 #KanbanColumn {
-    background-color: #f6f8fa;
-    border: 1px solid #d0d7de;
-    border-radius: 8px;
+    background-color: #f7faf8;
+    border: 1px solid #d5e0d9;
+    border-radius: 12px;
 }
 #ColumnTitle {
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 700;
-    color: #1f2328;
+    color: #16211c;
 }
 #ColumnSubtitle {
     font-size: 10px;
-    color: #656d76;
+    color: #6c7a73;
     margin-bottom: 2px;
 }
 #CountBadge {
-    background-color: #eaeef2;
-    color: #1f2328;
+    background-color: #e6ede8;
+    color: #235c42;
     font-size: 11px;
-    font-weight: 600;
+    font-weight: 700;
     padding: 2px 8px;
     border-radius: 10px;
 }
 /* Task Card */
 #TaskCard {
     background-color: #ffffff;
-    border: 1px solid #d0d7de;
-    border-radius: 6px;
+    border: 1px solid #d5e0d9;
+    border-radius: 10px;
 }
 #TaskCard:hover {
-    border: 1.5px solid #0969da;
+    border: 1.5px solid #235c42;
 }
 #CardId {
-    color: #656d76;
+    color: #6c7a73;
     font-size: 10px;
-    font-weight: 500;
+    font-weight: 600;
 }
 #CardTitle {
-    color: #1f2328;
+    color: #16211c;
     font-size: 14px;
     font-weight: 600;
     padding-top: 2px;
@@ -113,74 +122,80 @@ QLineEdit#SearchBox:focus {
     background-color: #fff1e5;
     color: #bc4c00;
     border: 1px solid #ffb77c;
-    border-radius: 10px;
-    padding: 1px 6px;
+    border-radius: 8px;
+    padding: 1px 7px;
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 700;
 }
 #P2Badge {
-    background-color: #ddf4ff;
-    color: #0969da;
-    border: 1px solid #80ccff;
-    border-radius: 10px;
-    padding: 1px 6px;
+    background-color: #e6ede8;
+    color: #235c42;
+    border: 1px solid #b7cbbd;
+    border-radius: 8px;
+    padding: 1px 7px;
     font-size: 10px;
-    font-weight: 600;
+    font-weight: 700;
 }
 #P3Badge {
-    background-color: #f6f8fa;
-    color: #57606a;
-    border: 1px solid #d0d7de;
-    border-radius: 10px;
-    padding: 1px 6px;
+    background-color: #f7faf8;
+    color: #52615a;
+    border: 1px solid #d0d7d3;
+    border-radius: 8px;
+    padding: 1px 7px;
     font-size: 10px;
     font-weight: 600;
 }
 #SharedBadge {
-    background-color: #f6f8fa;
-    color: #57606a;
-    border: 1px solid #d0d7de;
-    border-radius: 10px;
-    padding: 1px 7px;
+    background-color: #f7faf8;
+    color: #52615a;
+    border: 1px solid #d5e0d9;
+    border-radius: 8px;
+    padding: 1px 8px;
     font-size: 10px;
+    font-weight: 500;
 }
 /* Buttons */
 QPushButton {
-    background-color: #f6f8fa;
-    border: 1px solid #d0d7de;
-    border-radius: 6px;
+    background-color: #ffffff;
+    border: 1px solid #d0d7d3;
+    border-radius: 8px;
     padding: 6px 12px;
     font-size: 12px;
-    font-weight: 500;
-    color: #24292f;
+    font-weight: 600;
+    color: #1c2420;
 }
 QPushButton:hover {
-    background-color: #f3f4f6;
+    background-color: #f7faf8;
+    border-color: #235c42;
 }
 QPushButton#GreenBtn {
-    background-color: #1f883d;
+    background-color: #235c42;
     color: #ffffff;
-    border: 1px solid #1a7f37;
+    border: none;
+    border-radius: 8px;
+    padding: 7px 14px;
     font-size: 13px;
     font-weight: 600;
 }
 QPushButton#GreenBtn:hover {
-    background-color: #1a7f37;
+    background-color: #1b4934;
 }
 QPushButton#CardActionBtn {
-    background-color: #f6f8fa;
-    border: 1px solid #d0d7de;
-    border-radius: 4px;
-    padding: 1px 5px;
+    background-color: #f7faf8;
+    border: 1px solid #d5e0d9;
+    border-radius: 5px;
+    padding: 1px 6px;
     font-size: 10px;
+    color: #235c42;
 }
 QPushButton#CardActionBtn:hover {
-    background-color: #eaeef2;
+    background-color: #e6ede8;
 }
 QPushButton#DangerBtn {
     background-color: #cf222e;
     color: #ffffff;
     border: none;
+    border-radius: 8px;
 }
 QPushButton#DangerBtn:hover {
     background-color: #a40e26;
@@ -188,28 +203,28 @@ QPushButton#DangerBtn:hover {
 /* Table in Team View */
 QTableWidget {
     background-color: #ffffff;
-    border: 1px solid #d0d7de;
-    border-radius: 6px;
-    gridline-color: #eaeef2;
+    border: 1px solid #d5e0d9;
+    border-radius: 10px;
+    gridline-color: #e6ede8;
     font-size: 13px;
 }
 QHeaderView::section {
-    background-color: #f6f8fa;
-    color: #24292f;
+    background-color: #e6ede8;
+    color: #16211c;
     font-size: 13px;
     font-weight: 700;
     padding: 9px;
     border: none;
-    border-bottom: 1px solid #d0d7de;
+    border-bottom: 1px solid #d5e0d9;
 }
 """
 
 STATUS_COLUMNS = [
-    ("Backlog", "#656d76", "This item hasn't been started"),
-    ("Ready", "#0969da", "This is ready to be picked up"),
+    ("Backlog", "#6c7a73", "This item hasn't been started"),
+    ("Ready", "#2e7d5b", "This is ready to be picked up"),
     ("In Progress", "#bf8700", "This is actively being worked on"),
-    ("In Review", "#8250df", "This item is in review"),
-    ("Done", "#1a7f37", "This has been completed"),
+    ("In Review", "#5e6ad2", "This item is in review"),
+    ("Done", "#235c42", "This has been completed"),
 ]
 
 
@@ -220,6 +235,18 @@ class TaskDialog(QDialog):
         self.task = task
         self.setWindowTitle(f"Edit TaskFlow #{task.id}" if task else "Create New Task")
         self.setFixedWidth(420)
+        self.setStyleSheet("""
+            QDialog { background-color: #ffffff; }
+            QLineEdit, QTextEdit, QComboBox {
+                border: 1px solid #d0d7d3;
+                border-radius: 8px;
+                padding: 7px 10px;
+                background-color: #ffffff;
+            }
+            QLineEdit:focus, QTextEdit:focus, QComboBox:focus {
+                border: 1.5px solid #235c42;
+            }
+        """)
         layout = QVBoxLayout(self)
         form = QFormLayout()
 
@@ -299,29 +326,43 @@ class MainWindow(QMainWindow):
         root.setContentsMargins(0, 0, 0, 0)
         root.setSpacing(0)
 
-        # --- 1. TOP HEADER (GitHub Projects Style) ---
+        # --- 1. TOP HEADER (TaskFlow Green Identity) ---
         header = QFrame()
         header.setObjectName("TopHeader")
         header_layout = QVBoxLayout(header)
-        header_layout.setContentsMargins(18, 12, 18, 0)
-        header_layout.setSpacing(8)
+        header_layout.setContentsMargins(20, 14, 20, 0)
+        header_layout.setSpacing(10)
 
         title_row = QHBoxLayout()
-        proj_lbl = QLabel("🌐  TaskFlow")
+        title_row.setSpacing(10)
+
+        logo_box = QLabel("✓")
+        logo_box.setObjectName("LogoIcon")
+        logo_box.setFixedSize(28, 28)
+        logo_box.setAlignment(Qt.AlignmentFlag.AlignCenter)
+
+        proj_lbl = QLabel("TaskFlow")
         proj_lbl.setObjectName("ProjectTitle")
+
+        title_row.addWidget(logo_box)
         title_row.addWidget(proj_lbl)
         title_row.addStretch()
 
         status_pill = QLabel(f"● {self.controller.get_connection_status()}")
-        status_pill.setStyleSheet("color: #0969da; background-color: #ddf4ff; padding: 4px 10px; border-radius: 12px; font-size: 11px; font-weight: 600;")
+        status_pill.setStyleSheet(
+            "color: #235c42; background-color: #f7faf8; border: 1px solid #c5d1ca; "
+            "padding: 5px 12px; border-radius: 12px; font-size: 11px; font-weight: 700;"
+        )
         title_row.addWidget(status_pill)
 
         btn_reschedule = QPushButton("⏰ End-of-Day Reschedule (REQ04)")
+        btn_reschedule.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_reschedule.clicked.connect(self.handle_auto_reschedule)
         title_row.addWidget(btn_reschedule)
 
         btn_new = QPushButton("＋ New Task")
         btn_new.setObjectName("GreenBtn")
+        btn_new.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_new.clicked.connect(lambda: self.open_task_dialog())
         title_row.addWidget(btn_new)
 
@@ -333,11 +374,13 @@ class MainWindow(QMainWindow):
         self.tab_board_btn = QPushButton("◫  Current sprint (Board)")
         self.tab_board_btn.setObjectName("TabBtn")
         self.tab_board_btn.setProperty("active", True)
+        self.tab_board_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.tab_board_btn.clicked.connect(lambda: self.switch_tab(0))
 
         self.tab_team_btn = QPushButton("👥  Team && Roles Administration")
         self.tab_team_btn.setObjectName("TabBtn")
         self.tab_team_btn.setProperty("active", False)
+        self.tab_team_btn.setCursor(Qt.CursorShape.PointingHandCursor)
         self.tab_team_btn.clicked.connect(lambda: self.switch_tab(1))
 
         tabs_row.addWidget(self.tab_board_btn)
@@ -351,7 +394,7 @@ class MainWindow(QMainWindow):
         filter_bar = QFrame()
         filter_bar.setObjectName("FilterBar")
         f_layout = QHBoxLayout(filter_bar)
-        f_layout.setContentsMargins(18, 10, 18, 10)
+        f_layout.setContentsMargins(20, 10, 20, 10)
 
         self.search_input = QLineEdit()
         self.search_input.setObjectName("SearchBox")
@@ -360,6 +403,7 @@ class MainWindow(QMainWindow):
         f_layout.addWidget(self.search_input)
 
         btn_refresh = QPushButton("↻ Refresh")
+        btn_refresh.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_refresh.clicked.connect(self.refresh_all)
         f_layout.addWidget(btn_refresh)
         root.addWidget(filter_bar)
@@ -386,7 +430,7 @@ class MainWindow(QMainWindow):
     # --- PAGINA 1: KANBAN BOARD ---
     def _setup_board_page(self):
         layout = QHBoxLayout(self.board_page)
-        layout.setContentsMargins(16, 16, 16, 16)
+        layout.setContentsMargins(18, 16, 18, 16)
         layout.setSpacing(12)
 
         self.column_widgets = {}
@@ -399,10 +443,9 @@ class MainWindow(QMainWindow):
             col_layout.setContentsMargins(12, 12, 12, 12)
             col_layout.setSpacing(6)
 
-            # Antet coloană
             top = QHBoxLayout()
             dot = QLabel("●")
-            dot.setStyleSheet(f"color: {dot_color}; font-size: 15px;")
+            dot.setStyleSheet(f"color: {dot_color}; font-size: 14px;")
             lbl = QLabel(status_name)
             lbl.setObjectName("ColumnTitle")
             count_lbl = QLabel("0")
@@ -410,7 +453,8 @@ class MainWindow(QMainWindow):
 
             add_col_btn = QPushButton("+")
             add_col_btn.setFixedSize(26, 26)
-            add_col_btn.setStyleSheet("border: none; font-weight: bold; font-size: 16px; color: #656d76;")
+            add_col_btn.setCursor(Qt.CursorShape.PointingHandCursor)
+            add_col_btn.setStyleSheet("border: none; background: transparent; font-weight: bold; font-size: 16px; color: #235c42;")
             add_col_btn.clicked.connect(lambda _, s=status_name: self.open_task_dialog(default_status=s))
 
             top.addWidget(dot)
@@ -424,7 +468,6 @@ class MainWindow(QMainWindow):
             sub.setObjectName("ColumnSubtitle")
             col_layout.addWidget(sub)
 
-            # Zonă scrollabilă pentru carduri
             scroll = QScrollArea()
             scroll.setWidgetResizable(True)
             scroll.setFrameShape(QFrame.Shape.NoFrame)
@@ -451,10 +494,9 @@ class MainWindow(QMainWindow):
         c_layout.setContentsMargins(12, 10, 12, 10)
         c_layout.setSpacing(6)
 
-        # Rând 1: ID + Butoane mutare stânga/dreapta
         r1 = QHBoxLayout()
-        id_lbl = QLabel(f"🟢 TaskFlow #{task.id}")
-        id_lbl.setObjectName("CardId")
+        id_lbl = QLabel(f"● TaskFlow #{task.id}")
+        id_lbl.setStyleSheet("color: #235c42; font-size: 10px; font-weight: 700;")
         r1.addWidget(id_lbl)
         r1.addStretch()
 
@@ -464,6 +506,7 @@ class MainWindow(QMainWindow):
         if curr_idx > 0:
             btn_left = QPushButton("◀")
             btn_left.setObjectName("CardActionBtn")
+            btn_left.setCursor(Qt.CursorShape.PointingHandCursor)
             btn_left.setToolTip(f"Move to {statuses[curr_idx - 1]}")
             btn_left.clicked.connect(lambda _, t=task, s=statuses[curr_idx - 1]: self.move_task_status(t, s))
             r1.addWidget(btn_left)
@@ -471,25 +514,25 @@ class MainWindow(QMainWindow):
         if curr_idx < len(statuses) - 1:
             btn_right = QPushButton("▶")
             btn_right.setObjectName("CardActionBtn")
+            btn_right.setCursor(Qt.CursorShape.PointingHandCursor)
             btn_right.setToolTip(f"Move to {statuses[curr_idx + 1]}")
             btn_right.clicked.connect(lambda _, t=task, s=statuses[curr_idx + 1]: self.move_task_status(t, s))
             r1.addWidget(btn_right)
 
         btn_edit = QPushButton("✎")
         btn_edit.setObjectName("CardActionBtn")
+        btn_edit.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_edit.setToolTip("Edit / Delete Task")
         btn_edit.clicked.connect(lambda _, t=task: self.open_task_dialog(task=t))
         r1.addWidget(btn_edit)
 
         c_layout.addLayout(r1)
 
-        # Rând 2: Titlu
         title_lbl = QLabel(task.title)
         title_lbl.setObjectName("CardTitle")
         title_lbl.setWordWrap(True)
         c_layout.addWidget(title_lbl)
 
-        # Rând 3: Etichete (Prioritate + Assignee)
         r3 = QHBoxLayout()
         r3.setSpacing(6)
         prio_lbl = QLabel(task.priority)
@@ -600,40 +643,46 @@ class MainWindow(QMainWindow):
         btn_row.addStretch()
         btn_del = QPushButton("Remove Selected Member")
         btn_del.setObjectName("DangerBtn")
+        btn_del.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_del.clicked.connect(self.handle_delete_user)
         btn_row.addWidget(btn_del)
         left_box.addLayout(btn_row)
 
         right_panel = QFrame()
         right_panel.setFixedWidth(320)
-        right_panel.setStyleSheet("background-color: #f6f8fa; border: 1px solid #d0d7de; border-radius: 8px;")
+        right_panel.setStyleSheet("background-color: #f7faf8; border: 1px solid #d5e0d9; border-radius: 12px;")
         p_layout = QVBoxLayout(right_panel)
         p_layout.setContentsMargins(16, 16, 16, 16)
         p_layout.setSpacing(10)
 
         lbl = QLabel("Manage Team Member")
-        lbl.setStyleSheet("font-size: 16px; font-weight: 700; border: none;")
+        lbl.setStyleSheet("font-size: 16px; font-weight: 700; color: #16211c; border: none;")
         p_layout.addWidget(lbl)
 
         p_layout.addWidget(QLabel("Full Name:"))
         self.user_name_input = QLineEdit()
+        self.user_name_input.setStyleSheet("background-color: #ffffff; border: 1px solid #d0d7d3; border-radius: 8px; padding: 7px;")
         p_layout.addWidget(self.user_name_input)
 
         p_layout.addWidget(QLabel("Role:"))
         self.user_role_input = QLineEdit()
+        self.user_role_input.setStyleSheet("background-color: #ffffff; border: 1px solid #d0d7d3; border-radius: 8px; padding: 7px;")
         p_layout.addWidget(self.user_role_input)
 
         p_layout.addWidget(QLabel("Platform:"))
         self.user_platform_combo = QComboBox()
+        self.user_platform_combo.setStyleSheet("background-color: #ffffff; border: 1px solid #d0d7d3; border-radius: 8px; padding: 6px;")
         self.user_platform_combo.addItems(["Mobile Application", "Desktop Application", "Web Application", "Backend / Database"])
         p_layout.addWidget(self.user_platform_combo)
 
         self.btn_save_user = QPushButton("＋ Register Member")
         self.btn_save_user.setObjectName("GreenBtn")
+        self.btn_save_user.setCursor(Qt.CursorShape.PointingHandCursor)
         self.btn_save_user.clicked.connect(self.handle_save_user)
         p_layout.addWidget(self.btn_save_user)
 
         btn_clear = QPushButton("Clear Selection")
+        btn_clear.setCursor(Qt.CursorShape.PointingHandCursor)
         btn_clear.clicked.connect(self.clear_user_form)
         p_layout.addWidget(btn_clear)
         p_layout.addStretch()
