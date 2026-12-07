@@ -423,7 +423,6 @@ class AuthWindow(QWidget):
         except Exception as e:
             QMessageBox.warning(self, "Registration Error", f"Could not create account:\n{e}")
             return
-
         QMessageBox.information(self, "Account Created", f"Account created for {name}! You can now sign in.")
         self.log_email.setText(email)
         self.log_pass.clear()
